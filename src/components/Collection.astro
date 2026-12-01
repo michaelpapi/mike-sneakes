@@ -1,0 +1,31 @@
+---
+import data from '../data/products.json';
+import ProductCard from './ProductCard.astro';
+const { products, categories } = data;
+const has = (f) => products.some((p) => (f === 'preorder' ? p.status === 'preorder' : p.condition === f || p.category === f));
+const chips = [
+  { f: 'all', label: 'All' },
+  ...categories.map((c) => ({ f: c.id, label: c.title })),
+  { f: 'new', label: 'New' },
+  { f: 'preloved', label: 'Pre-loved' },
+  { f: 'custom', label: 'Custom' },
+  { f: 'preorder', label: 'Preorder' },
+].filter((c) => c.f === 'all' || has(c.f));
+---
+<section class="collection" id="collection" data-theme="light" aria-labelledby="coll-h">
+  <div class="sec-head split">
+    <p class="caps kicker rv">The collection</p>
+    <h2 class="h2 rv" id="coll-h" style="--k:1">All pairs, <span class="serif">in one place.</span></h2>
+    <p class="lead rv" style="--k:2">Filter by court, street or run, or by new, pre-loved and preorder. Every pair opens to its own page you can share.</p>
+  </div>
+  <div class="coll-bar">
+    <div class="filters" role="group" aria-label="Filter pairs">
+      {chips.map((c, i) => <button type="button" data-filter={c.f} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label}</button>)}
+    </div>
+    <p class="caps" style="opacity:.6" aria-live="polite" data-result>{products.length} pairs</p>
+  </div>
+  <div class="grid" data-grid>
+    {products.map((p) => <ProductCard p={p} />)}
+  </div>
+  <p class="empty-note" data-empty hidden>Nothing here right now. <button class="textlink" type="button" data-open-request="preorder" style="background:none;border:0;padding:0;color:inherit;text-decoration:underline">Preorder it instead</button>.</p>
+</section>

@@ -1,0 +1,67 @@
+{
+  "name": "Mike's Sneaks",
+  "tagline": "New, pre-loved and custom sneakers. Lagos.",
+  "description": "Mike's Sneaks: new, pre-loved and hand-customised sneakers in Lagos. Spin the pieces, browse the wall and order on WhatsApp. Preorders and custom work welcome.",
+  "url": "https://mikes-sneaks.netlify.app",
+  "locale": "en-NG",
+  "currency": "₦",
+  "contact": {
+    "whatsapp": "2349034812418",
+    "instagram": "x_tdp7",
+    "address": "Lagos, Nigeria",
+    "hours": "Mon to Sat, 10am to 7pm"
+  },
+  "delivery": {
+    "options": [
+      "Pickup",
+      "Delivery in Lagos",
+      "Delivery outside Lagos"
+    ],
+    "note": "Delivery fee is confirmed on WhatsApp before you pay."
+  },
+  "preorder": {
+    "deposit": "50% deposit to confirm",
+    "leadTime": "2 to 4 weeks",
+    "note": "If your size can't be sourced, your deposit is refunded."
+  },
+  "custom": {
+    "from": 25000,
+    "turnaround": "7 to 14 days",
+    "minDays": 7
+  },
+  "sizes": [
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46"
+  ],
+  "leads": {
+    "url": "",
+    "token": ""
+  },
+  "confirm": [
+    "WhatsApp number (placeholder 2349034812418)",
+    "Instagram handle",
+    "All prices, sizes and conditions in products.json",
+    "Preorder deposit, lead time and refund rule",
+    "Custom design starting price and turnaround",
+    "Opening hours and pickup address",
+    "Pre-loved grades (e.g. 9/10, original box) for each used pair",
+    "Product names, nicknames and release years",
+    "That Mike is happy to send extra photos/video of pre-loved pairs on request",
+    "3D models are placeholders (Dior-style low, blue skate low, chunky two-tone, trail runner, monogram runner, white custom low): replace with scans of Mike's own pairs before launch"
+  ],
+  "hero": {
+    "piece": "variants",
+    "floaters": [
+      "skate",
+      "white-low",
+      "fila"
+    ]
+  }
+}

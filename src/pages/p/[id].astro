@@ -1,0 +1,81 @@
+---
+// One pair, its own page and link preview. The image morphs from the collection card (View Transitions).
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Dialogs from '../../components/Dialogs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import data from '../../data/products.json';
+import site from '../../data/site.json';
+import { money, CONDITION, productLabel, waLink, enquiryMessage } from '../../lib/shop.js';
+import { productImage } from '../../lib/media.js';
+
+export function getStaticPaths() {
+  return data.products.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const cat = data.categories.find((c) => c.id === p.category);
+const title = productLabel(p);
+const description = `${CONDITION[p.condition]} · ${money(p.price, site.currency)} · ${p.blurb}`;
+const more = data.products.filter((q) => q.id !== p.id && q.category === p.category).concat(data.products.filter((q) => q.id !== p.id && q.category !== p.category)).slice(0, 4);
+const { confirm, ...publicSite } = site;
+const json = JSON.stringify({ site: publicSite, products: data.products, open: p.id }).replace(/</g, '\\u003c');
+const theme = p.tone.ink === 'light' ? 'dark' : 'light';
+---
+<Base title={title} description={description} image={`/og/${p.id}.jpg`} path={`/p/${p.id}/`} themeColor={p.tone.bg}>
+  <Header home={false} theme={theme} />
+  <main id="main">
+    <section class="pp" data-theme={theme} data-ink={p.tone.ink} style={`--tone:${p.tone.bg}`} data-product={p.id}>
+      <div class="pp-in">
+        <div class="pp-media">
+          <div class="stage-giant" aria-hidden="true">{p.nickname || p.brand}</div>
+          <div class="shoe">
+            <img src={productImage(p)} alt={title} width="900" height="600" style={`view-transition-name:shoe-${p.id}`} />
+          </div>
+        </div>
+        <div class="pp-info">
+          <a class="textlink back" href="/#collection">← All pairs</a>
+          <p class="caps">{p.brand}{p.since ? ` · since ${p.since}` : ''}{cat ? ` · ${cat.title}` : ''}</p>
+          <div>
+            <h1 class="stage-name">{p.name}</h1>
+            {p.nickname && <p class="stage-nick">{p.nickname}</p>}
+          </div>
+          <div class="chips">
+            <span class="chip">{CONDITION[p.condition]}</span>
+            {p.status === 'preorder' && <span class="chip fill"><span>Preorder</span></span>}
+          </div>
+          <p class="price stage-price">{money(p.price, site.currency)}</p>
+          <p class="lead">{p.blurb}</p>
+          <fieldset class="sizes" data-pp-sizes>
+            <legend class="caps">Size (EU)</legend>
+            {p.sizes.map((s) => <label><input type="radio" name="pp-size" value={s} checked={p.sizes.length === 1} /><span><b>{s}</b></span></label>)}
+          </fieldset>
+          <p class="err" data-pp-err aria-live="polite"></p>
+          <div class="actions">
+            <button class="btn solid" type="button" data-pp-add>{p.status === 'preorder' ? 'Preorder: add to bag' : 'Add to bag'}</button>
+            <a class="btn" href={waLink(site.contact.whatsapp, enquiryMessage({ site, p }))} target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <button class="btn" type="button" data-pp-share>Share</button>
+          </div>
+          <dl class="specs">
+            <div><dt>Condition</dt><dd>{CONDITION[p.condition]}{p.grade ? `, ${p.grade}` : ''}</dd></div>
+            <div><dt>Status</dt><dd>{p.status === 'preorder' ? `Preorder, ${site.preorder.leadTime}` : 'In stock'}</dd></div>
+            <div><dt>Sizes</dt><dd>{p.sizes.join(', ')}</dd></div>
+            {p.since && <div><dt>First released</dt><dd>{p.since}</dd></div>}
+            <div><dt>Delivery</dt><dd>{site.delivery.options.join(' · ')}</dd></div>
+          </dl>
+          <p class="note">
+            {p.status === 'preorder' ? `Preorder: ${site.preorder.deposit}. ${site.preorder.note}` : p.condition === 'preloved' ? 'Pre-loved: ask for more photos or a video on WhatsApp before you pay.' : site.delivery.note}
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="more" data-theme="light" aria-labelledby="more-h">
+      <div class="sec-head"><p class="caps kicker" id="more-h">More from the wall</p></div>
+      <div class="grid">{more.map((q) => <ProductCard p={q} />)}</div>
+    </section>
+  </main>
+  <Footer />
+  <Dialogs />
+  <script type="application/json" id="ms-data" set:html={json}></script>
+  <script>import '../../scripts/product.js';</script>
+</Base>

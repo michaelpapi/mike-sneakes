@@ -1,0 +1,34 @@
+# dependencies
+node_modules/
+
+# build output and Astro cache
+dist/
+.astro/
+
+# Netlify CLI local state
+.netlify/
+
+# client source material (photos, briefs) - kept out of the repo
+intake/
+
+# environment files (keep the example)
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# test output
+coverage/
+
+# editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

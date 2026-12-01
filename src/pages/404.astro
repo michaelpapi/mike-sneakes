@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+---
+<Base title="Not found" noindex>
+  <Header home={false} theme="dark" />
+  <main id="main" class="on-dark" style="min-height:100svh;display:grid;place-items:center;text-align:center;padding:100px var(--pad) 60px;background:radial-gradient(ellipse at 50% 30%,#2a2d33,#0b0b0c 70%)">
+    <div style="display:grid;gap:18px;justify-items:center">
+      <p class="caps" style="opacity:.6">Error 404</p>
+      <h1 class="h2">This box <span class="serif">is empty.</span></h1>
+      <p class="lead">The page you wanted isn't here. The pairs are this way.</p>
+      <a class="btn solid light" href="/">Back to the wall</a>
+    </div>
+  </main>
+</Base>

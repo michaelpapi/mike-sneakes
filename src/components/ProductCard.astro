@@ -1,0 +1,24 @@
+---
+import site from '../data/site.json';
+import { productImage } from '../lib/media.js';
+import { money, CONDITION } from '../lib/shop.js';
+interface Props { p: any; vt?: boolean }
+const { p, vt = true } = Astro.props;
+const flags = [];
+if (p.condition !== 'new') flags.push(CONDITION[p.condition] + (p.grade ? ` ${p.grade.split(',')[0]}` : ''));
+if (p.status === 'preorder') flags.push('Preorder');
+---
+<article class="card" data-card={p.id}>
+  <a href={`/p/${p.id}/`}>
+    <div class="card-media" data-ink={p.tone.ink} style={`--tone:${p.tone.bg}`}>
+      {flags.length > 0 && <div class="flags">{flags.map((f) => <span class="chip">{f}</span>)}</div>}
+      <img src={productImage(p, true)} srcset={`${productImage(p, true)} 420w, ${productImage(p)} 900w`} sizes="(min-width:1180px) 300px, (min-width:760px) 31vw, 47vw"
+        alt="" width="420" height="280" loading="lazy" decoding="async" style={vt ? `view-transition-name:shoe-${p.id}` : undefined} />
+    </div>
+    <div class="card-meta">
+      <span class="n">{p.name}</span>
+      <span class="price">{money(p.price, site.currency)}</span>
+      {p.nickname && <span class="k">{p.nickname}</span>}
+    </div>
+  </a>
+</article>

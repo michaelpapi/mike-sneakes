@@ -1,0 +1,21 @@
+---
+import Logo from './Logo.astro';
+interface Props { theme?: 'dark' | 'light'; home?: boolean }
+const { theme = 'dark', home = true } = Astro.props;
+const base = home ? '' : '/';
+---
+<header class="hdr" data-hdr data-theme={theme} data-solid={home ? undefined : ''}>
+  <a class="wordmark" href="/" aria-label="Mike's Sneaks, home">
+    <Logo />
+    <span>MIKE'S SNEAKS</span>
+  </a>
+  <nav class="nav caps" aria-label="Sections">
+    <a href={`${base}#pieces`}>3D pieces</a>
+    <a href={`${base}#wall`}>The wall</a>
+    <a href={`${base}#reserve`}>Preorder &amp; custom</a>
+    <a href={`${base}#contact`}>Contact</a>
+  </nav>
+  <button class="bag-btn caps" type="button" data-open-bag aria-label="Open your bag">
+    Bag <span class="n"><span data-bag-count>0</span></span>
+  </button>
+</header>

@@ -1,0 +1,35 @@
+---
+// 5. Preorder + custom work: two cards.
+import site from '../data/site.json';
+---
+<section class="reserve" id="reserve" data-world-sec="reserve" aria-labelledby="reserve-h">
+  <div class="sec-head split">
+    <p class="caps kicker rv">Preorder &amp; custom</p>
+    <h2 class="h2 rv" id="reserve-h" style="--k:1">Not on the wall? <span class="serif">We'll get it.</span></h2>
+    <p class="lead rv" style="--k:2">Tell us the pair and your size and we source it. Or bring a pair and we paint your idea on it by hand.</p>
+  </div>
+  <div class="boxes">
+    <article class="box rv">
+      <p class="caps box-n">01 · Preorder</p>
+      <h3>Preorder a pair</h3>
+      <p class="lead">Any pair, any size we can find. You pay a deposit, we source it, it lands at your door.</p>
+      <ul>
+        <li><span>Deposit</span><span>{site.preorder.deposit}</span></li>
+        <li><span>Usually takes</span><span>{site.preorder.leadTime}</span></li>
+        <li><span>Can't find your size?</span><span>Deposit refunded</span></li>
+      </ul>
+      <div><button class="btn solid" type="button" data-open-request="preorder">Request a preorder</button></div>
+    </article>
+    <article class="box rv" style="--k:1">
+      <p class="caps box-n">02 · Custom</p>
+      <h3>Custom work</h3>
+      <p class="lead">Your pair, painted by hand. Bring your own or pick a fresh pair from us, then tell us the idea.</p>
+      <ul>
+        <li><span>From</span><span class="price">{site.currency}{site.custom.from.toLocaleString('en-NG')}</span></li>
+        <li><span>Takes</span><span>{site.custom.turnaround}</span></li>
+        <li><span>References</span><span>Send photos in the chat</span></li>
+      </ul>
+      <div><button class="btn solid" type="button" data-open-request="custom">Start a custom pair</button></div>
+    </article>
+  </div>
+</section>

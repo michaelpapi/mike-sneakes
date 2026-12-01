@@ -1,0 +1,44 @@
+---
+import site from '../data/site.json';
+import credits from '../data/credits.json';
+import { waLink } from '../lib/shop.js';
+const wa = waLink(site.contact.whatsapp, `Hello ${site.name}, I have a question.`);
+const year = new Date().getFullYear();
+---
+<footer class="foot" id="contact" data-theme="dark">
+  <div class="foot-in">
+    <div class="foot-cols">
+      <div>
+        <h4 class="caps">Mike's Sneaks</h4>
+        <p>{site.tagline}<br />Orders, preorders and custom work go through WhatsApp. Nothing is paid on this site.</p>
+      </div>
+      <div>
+        <h4 class="caps">Talk</h4>
+        <a href={wa} target="_blank" rel="noopener">WhatsApp</a>
+        {site.contact.instagram && <a href={`https://instagram.com/${site.contact.instagram.replace('@', '')}`} target="_blank" rel="noopener">Instagram</a>}
+      </div>
+      <div>
+        <h4 class="caps">Visit</h4>
+        <p>{site.contact.address}<br />{site.contact.hours}</p>
+      </div>
+      <div>
+        <h4 class="caps">Shop</h4>
+        <a href="/#wall">The wall</a>
+        <a href="/#pieces">3D pieces</a>
+        <a href="/#reserve">Preorder &amp; custom</a>
+      </div>
+    </div>
+    <p class="foot-mark" aria-hidden="true">MIKE'S SNEAKS</p>
+    <div class="foot-small">
+      <span>© {year} {site.name}. Independent store; brand names describe the pairs on sale.</span>
+      <details class="credits">
+        <summary>3D credits</summary>
+        <ul>
+          {credits.map((c) => (
+            <li>{c.url ? <a href={c.url} target="_blank" rel="noopener">{c.title}</a> : c.title} by {c.author} ({c.license})</li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  </div>
+</footer>

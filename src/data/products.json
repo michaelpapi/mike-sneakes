@@ -1,0 +1,439 @@
+{
+  "categories": [
+    {
+      "id": "court",
+      "title": "Court",
+      "lead": "Born on the hardwood. High cuts, leather and the colourways that made sneaker culture."
+    },
+    {
+      "id": "street",
+      "title": "Street",
+      "lead": "Everyday pairs for the block. Easy to wear, hard to beat."
+    },
+    {
+      "id": "run",
+      "title": "Run",
+      "lead": "Light mesh, soft foam and grip, for the gym and the morning miles."
+    }
+  ],
+  "products": [
+    {
+      "id": "aj1-chicago",
+      "name": "Air Jordan 1 High",
+      "nickname": "Chicago",
+      "brand": "Jordan",
+      "category": "court",
+      "condition": "new",
+      "status": "in-stock",
+      "price": 185000,
+      "sizes": [
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "image": "p69",
+      "since": "1985",
+      "tone": {
+        "bg": "#E9D8D2",
+        "ink": "dark"
+      },
+      "blurb": "The colourway that started it all. Red, white and black leather, high cut, Air in the heel."
+    },
+    {
+      "id": "aj1-bred",
+      "name": "Air Jordan 1 High",
+      "nickname": "Bred",
+      "brand": "Jordan",
+      "category": "court",
+      "condition": "new",
+      "status": "in-stock",
+      "price": 175000,
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "image": "p67",
+      "since": "1985",
+      "tone": {
+        "bg": "#2A1C1D",
+        "ink": "light"
+      },
+      "blurb": "Black and red, the pair with the loudest story in sneakers."
+    },
+    {
+      "id": "aj4-bred",
+      "name": "Air Jordan 4",
+      "nickname": "Bred",
+      "brand": "Jordan",
+      "category": "court",
+      "condition": "new",
+      "status": "preorder",
+      "price": 210000,
+      "sizes": [
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46"
+      ],
+      "image": "p68",
+      "since": "1989",
+      "tone": {
+        "bg": "#1C1D20",
+        "ink": "light"
+      },
+      "blurb": "Black nubuck, cement grey, visible Air. Preorder: pay the deposit and we source your size."
+    },
+    {
+      "id": "aj4-white-cement",
+      "name": "Air Jordan 4",
+      "nickname": "White Cement",
+      "brand": "Jordan",
+      "category": "court",
+      "condition": "preloved",
+      "grade": "9/10, original box",
+      "status": "in-stock",
+      "price": 120000,
+      "sizes": [
+        "43"
+      ],
+      "image": "p66",
+      "since": "1989",
+      "tone": {
+        "bg": "#E4E2DD",
+        "ink": "dark"
+      },
+      "blurb": "White leather with speckled cement grey. Worn lightly, cleaned and checked."
+    },
+    {
+      "id": "dunk-green",
+      "name": "Nike Dunk Low",
+      "nickname": "Green",
+      "brand": "Nike",
+      "category": "court",
+      "condition": "new",
+      "status": "in-stock",
+      "price": 135000,
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "image": "p75",
+      "since": "1985",
+      "tone": {
+        "bg": "#D5E0D2",
+        "ink": "dark"
+      },
+      "blurb": "A college court shoe that never left. Green and white leather, low cut."
+    },
+    {
+      "id": "vans-old-skool",
+      "name": "Vans Old Skool",
+      "nickname": "Black",
+      "brand": "Vans",
+      "category": "street",
+      "condition": "preloved",
+      "grade": "8/10, no box",
+      "status": "in-stock",
+      "price": 30000,
+      "sizes": [
+        "42"
+      ],
+      "image": "p70",
+      "since": "1977",
+      "tone": {
+        "bg": "#ECE6DA",
+        "ink": "dark"
+      },
+      "blurb": "Suede and canvas with the side stripe. Cleaned, fresh laces, ready for the block."
+    },
+    {
+      "id": "air-max-2017",
+      "name": "Nike Air Max 2017",
+      "nickname": "Red",
+      "brand": "Nike",
+      "category": "street",
+      "condition": "new",
+      "status": "in-stock",
+      "price": 95000,
+      "sizes": [
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "image": "p65",
+      "since": "2017",
+      "tone": {
+        "bg": "#3B1615",
+        "ink": "light"
+      },
+      "blurb": "Full-length Air under a one-piece red upper. Loud in the best way."
+    },
+    {
+      "id": "pegasus-blue",
+      "name": "Nike Zoom Pegasus",
+      "nickname": "Blue / Orange",
+      "brand": "Nike",
+      "category": "run",
+      "condition": "new",
+      "status": "in-stock",
+      "price": 85000,
+      "sizes": [
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "image": "p64",
+      "since": "1983",
+      "tone": {
+        "bg": "#D2E1E8",
+        "ink": "dark"
+      },
+      "blurb": "The everyday runner. Light mesh, springy foam, orange sole."
+    },
+    {
+      "id": "pegasus-red",
+      "name": "Nike Pegasus",
+      "nickname": "Red / Black",
+      "brand": "Nike",
+      "category": "run",
+      "condition": "preloved",
+      "grade": "8/10, no box",
+      "status": "in-stock",
+      "price": 40000,
+      "sizes": [
+        "44"
+      ],
+      "image": "p73",
+      "since": "1983",
+      "tone": {
+        "bg": "#28222A",
+        "ink": "light"
+      },
+      "blurb": "Red mesh, black heel, plenty of miles left. Washed and checked."
+    },
+    {
+      "id": "nike-free",
+      "name": "Nike Free",
+      "nickname": "Grey / Pink",
+      "brand": "Nike",
+      "category": "run",
+      "condition": "new",
+      "status": "in-stock",
+      "price": 70000,
+      "sizes": [
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "image": "p71",
+      "tone": {
+        "bg": "#E8DADE",
+        "ink": "dark"
+      },
+      "blurb": "Flexible sole that moves with your foot. Light for gym days and short runs."
+    },
+    {
+      "id": "puma-lime",
+      "name": "Puma Runner",
+      "nickname": "Lime",
+      "brand": "Puma",
+      "category": "run",
+      "condition": "new",
+      "status": "in-stock",
+      "price": 60000,
+      "sizes": [
+        "41",
+        "42",
+        "43"
+      ],
+      "image": "p74",
+      "tone": {
+        "bg": "#E2E8C8",
+        "ink": "dark"
+      },
+      "blurb": "Bright lime mesh. You will be seen on the morning run."
+    },
+    {
+      "id": "361-grey-pink",
+      "name": "361° Runner",
+      "nickname": "Grey / Pink",
+      "brand": "361°",
+      "category": "run",
+      "condition": "new",
+      "status": "in-stock",
+      "price": 45000,
+      "sizes": [
+        "37",
+        "38",
+        "39"
+      ],
+      "image": "p72",
+      "tone": {
+        "bg": "#E7E1E5",
+        "ink": "dark"
+      },
+      "blurb": "Women's runner, light and cushioned. Grey mesh with pink laces."
+    }
+  ],
+  "pieces": [
+    {
+      "id": "variants",
+      "model": "variants",
+      "name": "Knit runner",
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "orbit": "32deg 74deg 78%",
+      "variants": [
+        {
+          "name": "street",
+          "label": "Night",
+          "bg": "#34363A",
+          "ink": "light"
+        },
+        {
+          "name": "beach",
+          "label": "Blush",
+          "bg": "#EAD9D6",
+          "ink": "dark"
+        },
+        {
+          "name": "midnight",
+          "label": "Ocean",
+          "bg": "#CFE0EA",
+          "ink": "dark"
+        }
+      ]
+    },
+    {
+      "id": "dior",
+      "model": "dior",
+      "name": "Grey oblique low",
+      "note": "The hero piece",
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "orbit": "32deg 74deg 78%",
+      "variants": [
+        {
+          "name": "",
+          "label": "Grey",
+          "bg": "#DCDDDF",
+          "ink": "dark"
+        }
+      ]
+    },
+    {
+      "id": "skate",
+      "model": "skate",
+      "name": "Blue skate low",
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "orbit": "32deg 74deg 78%",
+      "variants": [
+        {
+          "name": "",
+          "label": "Blue",
+          "bg": "#D3DEEA",
+          "ink": "dark"
+        }
+      ]
+    },
+    {
+      "id": "fila",
+      "model": "fila",
+      "name": "Chunky two-tone",
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "orbit": "32deg 74deg 78%",
+      "variants": [
+        {
+          "name": "",
+          "label": "Yellow / blue",
+          "bg": "#EFE2B6",
+          "ink": "dark"
+        }
+      ]
+    },
+    {
+      "id": "runner",
+      "model": "runner",
+      "name": "Chunky monogram runner",
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "orbit": "32deg 74deg 78%",
+      "variants": [
+        {
+          "name": "",
+          "label": "Black / white",
+          "bg": "#2A2B2E",
+          "ink": "light"
+        }
+      ]
+    },
+    {
+      "id": "reebok",
+      "model": "reebok",
+      "name": "Knit trail runner",
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "orbit": "32deg 74deg 78%",
+      "variants": [
+        {
+          "name": "",
+          "label": "Black / orange",
+          "bg": "#F2DCCB",
+          "ink": "dark"
+        }
+      ]
+    },
+    {
+      "id": "white-low",
+      "model": "white-low",
+      "name": "White custom low",
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "orbit": "32deg 74deg 78%",
+      "variants": [
+        {
+          "name": "",
+          "label": "Hand-painted",
+          "bg": "#EFEDE8",
+          "ink": "dark"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+---
+// 2. The hero shoe flies here and turns as you scroll: side, sole, then top.
+// Each turn lines up with one of the three promises.
+import site from '../data/site.json';
+import data from '../data/products.json';
+import { piecePoster } from '../lib/media.js';
+const hero = data.pieces.find((p) => p.id === site.hero.piece);
+const steps = [
+  { t: 'Checked by hand', d: 'Every pair is looked over inside and out before it’s listed: the shape, the sole, the stitching.' },
+  { t: 'Honest grades', d: 'Pre-loved pairs get a grade out of 10 and real photos. Ask for more on WhatsApp before you pay.' },
+  { t: 'To your door', d: 'Pickup in Lagos or delivery anywhere. The fee is confirmed on WhatsApp before you pay.' },
+];
+---
+<section class="piece" id="piece" data-world-sec="piece" aria-labelledby="piece-h">
+  <div class="piece-pin">
+    <div class="piece-stage" data-anchor="piece">
+      <img class="poster float" src={piecePoster(hero, hero.variants[0], true)} alt="" width="420" height="300" loading="lazy" decoding="async" />
+    </div>
+    <div class="piece-copy">
+      <p class="caps kicker">How we keep it</p>
+      <h2 class="h2" id="piece-h">Every pair, <span class="serif">turned over.</span></h2>
+      <ol class="steps" data-steps>
+        {steps.map((s, i) => (
+          <li data-step={i} class={i === 0 ? 'on' : undefined}>
+            <span class="caps n">0{i + 1}</span>
+            <div><h3>{s.t}</h3><p>{s.d}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

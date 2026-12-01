@@ -1,0 +1,130 @@
+---
+import site from '../data/site.json';
+import { minDate } from '../lib/shop.js';
+const sizeOpts = site.sizes;
+const methods = site.delivery.options;
+const wa = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.2 1.4Z"/></svg>`;
+---
+<!-- bag (cart) + checkout -->
+<dialog id="bag" class="drawer" aria-labelledby="bag-h">
+  <div class="d-head">
+    <h2 id="bag-h">Your bag</h2>
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+  </div>
+  <div class="d-body">
+    <div class="empty" data-b-empty>
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 10h18l-1.5 17h-15Z" /><path d="M12 10a4 4 0 0 1 8 0" /></svg>
+      <p><b>Your bag is empty.</b><br />Pick a pair off the wall and add it here.</p>
+      <a class="btn" href="/#wall" data-close>Go to the wall</a>
+    </div>
+    <div data-b-full hidden>
+      <ul class="lines" data-b-lines></ul>
+      <div class="sum"><span class="caps">Total</span><span class="price" data-b-total></span></div>
+      <p class="note" data-b-pre></p>
+      <form class="form" data-checkout novalidate>
+        <h3>Send it to Mike</h3>
+        <label class="field"><span>Your name</span><input name="name" autocomplete="name" required /></label>
+        <fieldset class="field">
+          <legend>Collection</legend>
+          <div class="seg">
+            {methods.map((o, i) => <label><input type="radio" name="method" value={o} checked={i === 0} /><span>{o}</span></label>)}
+          </div>
+        </fieldset>
+        <label class="field" data-addr hidden><span>Delivery address</span><textarea name="address" autocomplete="street-address" rows="2"></textarea></label>
+        <label class="field"><span>Note (optional)</span><input name="note" placeholder="e.g. call before delivery" /></label>
+        <p class="err" data-c-err aria-live="polite"></p>
+        <button class="btn solid" type="submit"><Fragment set:html={wa} />Send order on WhatsApp</button>
+        <p class="note">Nothing is paid on this site. Mike confirms stock, delivery fee and payment details on WhatsApp.</p>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<!-- custom design request -->
+<dialog id="req-custom" class="modal" aria-labelledby="custom-h">
+  <div class="d-head">
+    <h2 id="custom-h">Custom work</h2>
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+  </div>
+  <form class="d-body form" data-request="custom" novalidate>
+    <label class="field"><span>Your name</span><input name="name" autocomplete="name" required /></label>
+    <fieldset class="field">
+      <legend>The pair</legend>
+      <div class="seg">
+        <label><input type="radio" name="source" value="My own pair" checked /><span>I'll bring my own</span></label>
+        <label><input type="radio" name="source" value="A fresh pair from Mike" /><span>Get me a fresh pair</span></label>
+      </div>
+    </fieldset>
+    <div class="two">
+      <label class="field"><span>Which shoe? (optional)</span><input name="shoe" placeholder="e.g. white Air Force 1 low" /></label>
+      <label class="field"><span>Size (EU)</span><select name="size" required><option value="">Choose</option>{sizeOpts.map((s) => <option>{s}</option>)}</select></label>
+    </div>
+    <label class="field"><span>Your idea</span><textarea name="idea" required placeholder="Theme, words, colours, references…"></textarea><small>You can send photos or sketches in the WhatsApp chat.</small></label>
+    <div class="two">
+      <label class="field"><span>Colours (optional)</span><input name="colours" placeholder="e.g. black, cream, gold" /></label>
+      <label class="field"><span>Budget (optional)</span><input name="budget" inputmode="numeric" placeholder={`From ${site.currency}${site.custom.from.toLocaleString('en-NG')}`} /></label>
+    </div>
+    <label class="field"><span>Needed by (optional)</span><input type="date" name="date" min={minDate(site.custom.minDays)} /><small>Custom work takes {site.custom.turnaround}.</small></label>
+    <fieldset class="field">
+      <legend>Collection</legend>
+      <div class="seg">
+        {methods.map((o, i) => <label><input type="radio" name="method" value={o} checked={i === 0} /><span>{o}</span></label>)}
+      </div>
+    </fieldset>
+    <p class="err" data-r-err aria-live="polite"></p>
+    <button class="btn solid" type="submit"><Fragment set:html={wa} />Send request on WhatsApp</button>
+  </form>
+</dialog>
+
+<!-- preorder request -->
+<dialog id="req-preorder" class="modal" aria-labelledby="preorder-h">
+  <div class="d-head">
+    <h2 id="preorder-h">Preorder</h2>
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+  </div>
+  <form class="d-body form" data-request="preorder" novalidate>
+    <label class="field"><span>Your name</span><input name="name" autocomplete="name" required /></label>
+    <label class="field"><span>Which shoe?</span><input name="shoe" required placeholder="e.g. Air Jordan 11 Concord" /></label>
+    <div class="two">
+      <label class="field"><span>Size (EU)</span><select name="size" required><option value="">Choose</option>{sizeOpts.map((s) => <option>{s}</option>)}</select></label>
+      <label class="field"><span>Budget (optional)</span><input name="budget" inputmode="numeric" /></label>
+    </div>
+    <fieldset class="field">
+      <legend>Condition</legend>
+      <div class="seg">
+        <label><input type="radio" name="condition" value="New" checked /><span>New</span></label>
+        <label><input type="radio" name="condition" value="Pre-loved" /><span>Pre-loved</span></label>
+        <label><input type="radio" name="condition" value="Either" /><span>Either</span></label>
+      </div>
+    </fieldset>
+    <label class="field"><span>Anything else? (optional)</span><input name="note" /></label>
+    <p class="note">{site.preorder.deposit}. Usually {site.preorder.leadTime}. {site.preorder.note}</p>
+    <p class="err" data-r-err aria-live="polite"></p>
+    <button class="btn solid" type="submit"><Fragment set:html={wa} />Send request on WhatsApp</button>
+  </form>
+</dialog>
+
+<!-- "did it go through?" after WhatsApp -->
+<dialog id="pending" class="modal" aria-labelledby="pending-h">
+  <div class="d-body center">
+    <p class="caps" style="opacity:.6">Back from WhatsApp</p>
+    <h2 id="pending-h">Did it send?</h2>
+    <p data-p-text>We opened WhatsApp with your order. Did the message send?</p>
+    <div class="actions" style="justify-content:center;margin-top:8px">
+      <button class="btn solid" type="button" data-p-yes>Yes, it sent</button>
+      <a class="btn" data-p-retry href="#" target="_blank" rel="noopener">No, send again</a>
+    </div>
+    <button class="textlink" type="button" data-p-later style="background:none;border:0;margin-top:6px">Ask me later</button>
+  </div>
+</dialog>
+
+<dialog id="thanks" class="modal" aria-labelledby="thanks-h">
+  <div class="d-body center">
+    <p class="caps" style="opacity:.6">Received</p>
+    <h2 id="thanks-h">Thank you.</h2>
+    <p data-t-text>Mike will reply on WhatsApp to confirm.</p>
+    <button class="btn" type="button" data-close>Back to the shop</button>
+  </div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>

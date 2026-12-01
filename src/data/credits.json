@@ -1,0 +1,9 @@
+[
+  {"model": "variants", "title": "Materials Variants Shoe", "author": "Shopify (Khronos glTF sample assets)", "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe", "license": "CC BY 4.0"},
+  {"model": "dior", "title": "Sneaker (Dior B-series style)", "author": "Sketchfab download, author to confirm", "url": "", "license": "Placeholder, not cleared for launch", "placeholder": true},
+  {"model": "skate", "title": "Blue sneaker (skate low)", "author": "Sketchfab download, author to confirm", "url": "", "license": "Placeholder, not cleared for launch", "placeholder": true},
+  {"model": "fila", "title": "Sneaker scan (chunky two-tone)", "author": "Sketchfab download, author to confirm", "url": "", "license": "Placeholder, not cleared for launch", "placeholder": true},
+  {"model": "runner", "title": "Sneaker vibe (chunky runner)", "author": "Sketchfab download, author to confirm", "url": "", "license": "Placeholder, not cleared for launch", "placeholder": true},
+  {"model": "reebok", "title": "Sneaker (knit trail runner)", "author": "Sketchfab download, author to confirm", "url": "", "license": "Placeholder, not cleared for launch", "placeholder": true},
+  {"model": "white-low", "title": "Sneakers (white custom low)", "author": "Sketchfab download, author to confirm", "url": "", "license": "Placeholder, not cleared for launch", "placeholder": true}
+]
